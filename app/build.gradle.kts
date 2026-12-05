@@ -43,6 +43,11 @@ application {
     mainClass = "org.example.AppKt"
 }
 
+tasks.named<JavaExec>("run") {
+    // Make sure that the command line waits for input before continuing.
+    standardInput = System.`in`
+}
+
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
