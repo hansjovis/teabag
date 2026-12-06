@@ -1,34 +1,55 @@
 package org.example
 
+fun runGame(game: Game) {
+    while (true) {
+        println()
+        println("=== ${game.currentRoom?.name} ===")
+        println(game.currentRoom?.description)
+        println()
+        println("What do you want to do?")
+        print("> ")
+        
+        try {
+            var input = readln()
+            println()
+            game.act(input)
+        } catch(exception: Throwable) {
+            println(exception.message)
+        }
+    }
+}
+
 fun main() {
     val game = Game("The Haunted Manor.")
     
-    game.room("manor front") {
-        name = "In front of the Manor."
-        description = "You are standing in front of a large manor. There is a mighty door in front of you."
+    game.room("Front of the manor") {
+        description = "You are standing in front of a large manor.\nThere is a mighty door in front of you.\nA large golden key lies on the floor."
         
-        fixture("door") {
-            name = "door"
-            description = "A big heavy wooden front door to the manor."
-        }
+        interactable("door") {
+            description = "A big heavy wooden front door."
 
-        whenUsing("skeleton key").on("door") {
-            tell("The door opens!")
-            setFlag("manor front door open", true)
+            whenOpening {
+                checkFlag("manor front door open", "You try to open the door, but it's locked.")
+                tell("You open the door of the manor and go inside.")
+                goto("Manor Hallway")
+            }
         }
-
-        whenOpening("door") {
-            checkFlag("manor front door open")
-            tell("You open the door of the manor and go inside.")
-            goto("manor hallway")
+        
+        interactable("key") {
+            description = "A large golden key."
+            
+            whenUsedOn("door") {
+                tell("The front door unlocks.")
+                setFlag("manor front door open")
+            }
         }
     }
 
-    game.room("manor hallway") {
-        name = "The hallway of the Manor."
+    game.room("Manor Hallway") {
         description = "A gigantic hallway."
     }
+
+    game.goto("Front of the manor")
     
-    // Start the game by going to the first room.
-    game.goto("manor front")
+    runGame(game)
 }
