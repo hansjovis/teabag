@@ -1,39 +1,19 @@
 package org.example
 
-abstract class Command {
+typealias Actions = Command.(game: Game, `object`: Interactable?) -> Unit
+
+abstract class Command(val actions: Actions) {
     abstract val verb: String
-    /**
-     * The [Action]s that are the result of succesfully carrying out this command.
-     */
-    val actions = mutableListOf<Action>()
     
-    fun doActions(game: Game, `object`: Interactable?) {
-        actions.forEach { it.`do`(game, `object`) }
-    }
-    
-    fun tell(message: String) {
-        actions.add(Tell(message))
-    }
-    
-    fun setFlag(flag: String, value: Boolean) {
-        actions.add(SetFlag(flag, value))
-    }
-    
-    fun setFlag(flag: String) = setFlag(flag, true)
-    
-    fun goto(room: String) {
-        actions.add(Goto(room))
-    }
-    
-    fun checkFlag(flag: String, messageOnFail: String) {
-        actions.add(CheckFlag(flag, messageOnFail))
+    fun execute(game: Game, `object`: Interactable?) {
+        this.actions(game, `object`)
     }
 }
 
-class Open: Command() {
+class Open(actions: Actions): Command(actions) {
     override val verb = "open"
 }
 
-class Use(val item: String?): Command() {
+class Use(val item: String?, actions: Actions): Command(actions) {
     override val verb = "use"
 }

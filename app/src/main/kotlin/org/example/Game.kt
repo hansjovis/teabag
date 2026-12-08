@@ -72,6 +72,10 @@ class Game(val name: String) {
         rooms[id] = room
     }
     
+    fun tell(message: String) {
+        println(message)
+    }
+    
     fun setFlag(flag: String, value: Boolean) {
         if (value)
             flags.add(flag)
