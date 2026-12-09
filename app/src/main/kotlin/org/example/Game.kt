@@ -1,21 +1,18 @@
 package org.example
 
 data class Input(
-    val verb: String,
+    val verb: Verb,
     val subject: String,
     val preposition: String?,
     val `object`: String?
 ) {
     companion object {
-        val validVerbs = listOf("eat", "open", "use")
-
         fun parse(input: String): Input {
             val p = input.split(" ")
 
-            val verb = p.getOrNull(0) ?: throw InvalidInput("Your input is missing a verb.")
+            val verbId = p.getOrNull(0) ?: throw InvalidInput("Your input is missing a verb.")
             
-            if(verb !in validVerbs)
-                throw InvalidInput("Unknown verb \"$verb\", it should be one of [${validVerbs.joinToString(", ")}].")
+            val verb = Verb.parse(verbId)
             
             val subject = p.getOrNull(1) ?: throw InvalidInput("Missing subject")
             val preposition = p.getOrNull(2)
@@ -27,6 +24,8 @@ data class Input(
 }
 
 class InvalidInput(msg: String): Throwable("Invalid input: $msg")
+
+class ItemNotFoundInRoom(item: Item): Throwable("${item.name} is not in this room.")
 
 class Room(val name: String) {
     /**
@@ -44,6 +43,16 @@ class Room(val name: String) {
         interactable.build()
         interactables[name] = interactable
     }
+    
+    fun containsItem(item: Item): Boolean {
+        return interactables.containsKey(item.name)
+    }
+    
+    fun removeItem(item: Item) {
+        if (!containsItem(item))
+            throw ItemNotFoundInRoom(item)
+        interactables.remove(item.name)
+    }
 
     fun item(name: String, build: Item.() -> Unit) {
         val item = Item(name)
@@ -51,11 +60,11 @@ class Room(val name: String) {
         interactables[name] = item
     }
     
-    fun act(game: Game, input: String) {
-        val (verb, subject, preposition, `object`) = Input.parse(input)
+    fun act(game: Game, input: Input) {
+        val (verb, subject, preposition, `object`) = input
         
-        val subj = interactables[subject]
-        val obj = interactables[`object`]
+        val subj = interactables[subject] ?: game.player.getItem(subject)
+        val obj = interactables[`object`] ?: game.player.getItem(`object`)
         
         if (subj == null)
             throw InvalidInput("There is no $subject in this room or in your inventory.")
@@ -98,8 +107,18 @@ class Game(val name: String) {
             throw InvalidRoom(roomId)
         })
     }
+    
+    fun drop(item: Item) {
+        player.drop(item)
+        player.location?.interactables[item.name] = item
+    }
+    
+    fun pickup(item: Item) {
+        player.location?.removeItem(item)
+        player.pickup(item)
+    }
 
-    fun act(input: String) {
+    fun act(input: Input) {
         player.location?.act(this, input)
     }
 }

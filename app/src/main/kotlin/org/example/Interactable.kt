@@ -1,38 +1,40 @@
 package org.example
 
+typealias Object = String
+
 /**
- * An [Interactable] is a thing in a [Room] that can be interacted with using [Command]s (e.g. opened, picked up, talked to).
+ * An [Interactable] is a thing in a [Room] that can be interacted with using a [Verb] (e.g. opened, picked up, talked to).
  */
 open class Interactable(val name: String) {
     var description: String = "Some thing."
-    
-    var onOpen: Open = Open { game, _ -> game.tell("You try to open the $name, but it does not budge.") }
-    var onUse = mutableMapOf<String, Use>()
 
-    fun doCommand(game: Game, verb: String, `object`: Interactable?) {
+    var commandHandlers = mutableMapOf<Pair<Verb, Object?>, CommandHandler>()
+
+    fun doCommand(game: Game, verb: Verb, `object`: Interactable?) {
         val objectName = `object`?.name
-        when(verb) {
-            "open" -> onOpen.execute(game, `object`)
-            "use" -> doUse(game, `object`)
+
+        val defaultHandler = CommandHandler(verb, objectName) {
+            game, obj -> game.tell("You try to $verb the $name, but it does not work.")
         }
-    }
-    
-    fun doUse(game: Game, `object`: Interactable?) {
-        val defaultCommand = Use(`object`?.name) {
-            game, obj ->
-                // "You try to use the subject on the object" when object exists, else just "You try to use subject".
-                game.tell("You try to use the $name${if (obj?.name == null) "" else " on the ${obj.name}"}, but it fails.")
-        }
-        val command = onUse.getOrDefault(`object`?.name, defaultCommand)
-        
-        command.execute(game, `object`)
+
+        val handler = commandHandlers.getOrDefault(Pair(verb, objectName), defaultHandler)
+        handler.execute(game, `object`)
     }
 
-    fun whenOpening(actions: Actions) {
-        onOpen = Open(actions)
+    fun on(verb: Verb, `object`: String? = null, actions: Actions) {
+        commandHandlers[Pair(verb, `object`)] = CommandHandler(verb, `object`, actions)
     }
     
-    fun whenUsedOn(`object`: String, actions: Actions) {
-        onUse[`object`] = Use(`object`, actions)
+    fun on(verbId: String, `object`: String? = null, actions: Actions) {
+        val verb = Verb.parse(verbId)
+        commandHandlers[Pair(verb, `object`)] = CommandHandler(verb, `object`, actions)
     }
+}
+
+fun Interactable.onOpen(`object`: String? = null, actions: Actions) {
+    commandHandlers[Pair(Verb.OPEN, `object`)] = CommandHandler(Verb.OPEN, `object`, actions)
+}
+
+fun Interactable.onUse(`object`: String? = null, actions: Actions) {
+    commandHandlers[Pair(Verb.USE, `object`)] = CommandHandler(Verb.USE, `object`, actions)
 }

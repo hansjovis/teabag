@@ -12,7 +12,7 @@ fun runGame(game: Game) {
         try {
             var input = readln()
             println()
-            game.act(input)
+            game.act(Input.parse(input))
         } catch (exception: Throwable) {
             println(exception.message)
         }
@@ -29,7 +29,7 @@ fun createGame(): Game {
         interactable("door") {
             description = "A big heavy wooden front door."
 
-            whenOpening { game, _ ->
+            onOpen { game, _ ->
                 if (game.hasFlag("manor front door unlocked")) {
                     game.tell("You open the door of the manor and go inside.")
                     game.goto("Manor Hallway")
@@ -42,7 +42,7 @@ fun createGame(): Game {
         item("key") {
             description = "A large golden key."
 
-            whenUsedOn("door") { game, _ ->
+            onUse("door") { game, _ ->
                 game.tell("The front door unlocks.")
                 game.setFlag("manor front door unlocked", true)
             }
