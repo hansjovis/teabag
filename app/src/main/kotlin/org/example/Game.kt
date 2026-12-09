@@ -44,6 +44,12 @@ class Room(val name: String) {
         interactable.build()
         interactables[name] = interactable
     }
+
+    fun item(name: String, build: Item.() -> Unit) {
+        val item = Item(name)
+        item.build()
+        interactables[name] = item
+    }
     
     fun act(game: Game, input: String) {
         val (verb, subject, preposition, `object`) = Input.parse(input)
@@ -64,7 +70,7 @@ class Game(val name: String) {
     val rooms = mutableMapOf<String, Room>()
     val flags = mutableSetOf<String>()
 
-    var currentRoom: Room? = null
+    val player = Player()
 
     fun room(id: String, build: Room.() -> Unit) {
         val room = Room(id)
@@ -88,12 +94,12 @@ class Game(val name: String) {
     }
     
     fun goto(roomId: String) {
-        currentRoom = rooms.getOrElse(roomId) {
+        player.goto(rooms.getOrElse(roomId) {
             throw InvalidRoom(roomId)
-        }
+        })
     }
 
     fun act(input: String) {
-        currentRoom?.act(this, input)
+        player.location?.act(this, input)
     }
 }

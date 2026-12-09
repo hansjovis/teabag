@@ -3,8 +3,8 @@ package org.example
 fun runGame(game: Game) {
     while (true) {
         println()
-        println("=== ${game.currentRoom?.name} ===")
-        println(game.currentRoom?.description)
+        println("=== ${game.player.location?.name} ===")
+        println(game.player.location?.description)
         println()
         println("What do you want to do?")
         print("> ")
@@ -39,7 +39,7 @@ fun createGame(): Game {
             }
         }
 
-        interactable("key") {
+        item("key") {
             description = "A large golden key."
 
             whenUsedOn("door") { game, _ ->

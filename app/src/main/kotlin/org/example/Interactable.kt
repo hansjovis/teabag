@@ -3,7 +3,7 @@ package org.example
 /**
  * An [Interactable] is a thing in a [Room] that can be interacted with using [Command]s (e.g. opened, picked up, talked to).
  */
-class Interactable(val name: String) {
+open class Interactable(val name: String) {
     var description: String = "Some thing."
     
     var onOpen: Open = Open { game, _ -> game.tell("You try to open the $name, but it does not budge.") }
