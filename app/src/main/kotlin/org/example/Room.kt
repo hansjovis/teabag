@@ -100,17 +100,17 @@ class Room(val name: String) {
      *
      * @param game The game in which the action is performed.
      * @param input The parsed command to execute.
-     * @throws InvalidInput If the subject is not in this room or the player's inventory.
+     * @throws InvalidCommandInput If the subject is not in this room or the player's inventory.
      */
-    fun act(game: Game, input: Input) {
+    fun act(game: Game, input: CommandInput): List<String> {
         val (verb, subject, preposition, `object`) = input
         
         val subj = interactables[subject] ?: game.player.getItem(subject)
         val obj = interactables[`object`] ?: game.player.getItem(`object`)
         
         if (subj == null)
-            throw InvalidInput("There is no $subject in this room or in your inventory.")
+            throw InvalidCommandInput("There is no $subject in this room or in your inventory.")
 
-        subj.doCommand(game, verb, obj)
+        return subj.doCommand(game, verb, obj)
     }
 }

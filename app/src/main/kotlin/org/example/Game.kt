@@ -21,12 +21,12 @@ class Game(val name: String) {
     /**
      * The player character in this game.
      */
-    val player = Player()
+    val player = Player(Room("An empty room."))
     
     /**
      * The room the player is currently in, or `null` if they have no location.
      */
-    val currentRoom: Room?
+    val currentRoom: Room
         get() = player.location
 
     /**
@@ -41,15 +41,6 @@ class Game(val name: String) {
         val room = Room(id)
         room.build()
         rooms[id] = room
-    }
-    
-    /**
-     * Print a message to the standard output.
-     *
-     * @param message The message to print.
-     */
-    fun tell(message: String) {
-        println(message)
     }
     
     /**
@@ -72,7 +63,7 @@ class Game(val name: String) {
      */
     fun drop(item: Item) {
         player.drop(item)
-        currentRoom?.interactables[item.name] = item
+        currentRoom.interactables[item.name] = item
     }
     
     /**
@@ -82,7 +73,7 @@ class Game(val name: String) {
      * @throws ItemNotFoundInRoom If the current room does not contain the item.
      */
     fun pickup(item: Item) {
-        currentRoom?.removeItem(item)
+        currentRoom.removeItem(item)
         player.pickup(item)
     }
 
@@ -90,9 +81,9 @@ class Game(val name: String) {
      * Execute an input in the player's current room, if they have one.
      *
      * @param input The parsed command to execute.
-     * @throws InvalidInput If the command's subject cannot be found in the room or inventory.
+     * @throws InvalidCommandInput If the command's subject cannot be found in the room or inventory.
      */
-    fun act(input: Input) {
-        currentRoom?.act(this, input)
+    fun act(input: CommandInput): List<String> {
+        return currentRoom.act(this, input)
     }
 }

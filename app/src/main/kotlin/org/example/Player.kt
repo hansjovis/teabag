@@ -3,11 +3,7 @@ package org.example
 /**
  * The player character, including their current location and inventory.
  */
-class Player {
-    /**
-     * The room the player is currently in, or `null` if they have not entered a room.
-     */
-    var location: Room? = null
+class Player(var location: Room) {
 
     /**
      * The items the player is carrying.

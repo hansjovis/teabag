@@ -41,15 +41,15 @@ open class Interactable(val name: String) {
      * @param verb The [Verb] describing the attempted interaction.
      * @param object The [Interactable] used with the verb, or `null`.
      */
-    fun doCommand(game: Game, verb: Verb, `object`: Interactable?) {
+    fun doCommand(game: Game, verb: Verb, `object`: Interactable?): List<String> {
         val objectName = `object`?.name
 
         val defaultHandler = CommandHandler(verb, objectName) {
-            game, obj -> game.tell("You try to $verb the $name, but it does not work.")
+            game, obj, tell -> tell("You try to $verb the $name, but it does not work.")
         }
 
         val handler = commandHandlers.getOrDefault(Pair(verb, objectName), defaultHandler)
-        handler.execute(game, `object`)
+        return handler.execute(game, `object`)
     }
 
     /**

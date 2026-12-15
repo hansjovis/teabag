@@ -10,7 +10,7 @@ It's still very much a work-in-progress.
 ### Rooms
 The core of the framework consists of the concept of a **Room**. This represents a scene or area within the game.
 
-Whenever the player enters a room or after interacting with it, the room and its contents are described to the player. This description is not static, but can change based on its current state and the interactables within it. For example after an item has been picked up by the player, it's no longer in the room and thus not described to the player anymore.
+Whenever the player enters a room, or after interacting with it, the room and its contents are described to the player. This description is not static, but can change based on the room's current state and the [Interactables](#interactables) within it. For example, after an item has been picked up by the player, it is no longer in the room and should thus not described to the player anymore.
 
 ### Interactables
 Each room can contain a number of objects, items, characters and other things that the player can interact with. For example a door that can be opened, a key that can be picked up and used on the door, or a wizard that can be talked to. In game code this is called an **Interactable**.
@@ -18,7 +18,7 @@ Each room can contain a number of objects, items, characters and other things th
 #### Flags
 The state of an Interactable can be saved in **Flags**.
 
-A Flag is a simple boolean, saved under a string key. An example would be an `"unlocked"`-flag, defined on a chest, that represents whether the chest is currently unlocked. After the player used a key on the locked chest, the flag could be set, indicating that the chest can be opened in a subsequent interaction.
+A Flag is a simple boolean, saved under a string key. An example would be an `"unlocked"`-flag, defined on a chest Interactable, that represents whether the chest is currently unlocked. After the player used a key on the locked chest, the flag could be set, indicating that the chest can be opened in a subsequent interaction.
 
 ### Commands and Command Handlers
 The player can interact with the interactables by means of command inputs.

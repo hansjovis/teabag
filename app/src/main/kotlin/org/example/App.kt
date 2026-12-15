@@ -4,8 +4,8 @@ fun runGame(game: Game) {
     while (true) {
         println()
         print("""
-            === ${game.currentRoom?.name} ===
-            ${game.currentRoom?.describe()}
+            === ${game.currentRoom.name} ===
+            ${game.currentRoom.describe()}
             
             What do you want to do?
         """.trimIndent())
@@ -14,8 +14,11 @@ fun runGame(game: Game) {
 
         try {
             var input = readln()
+            val outputs = game.act(CommandInput.parse(input))
             println()
-            game.act(Input.parse(input))
+            for (output in outputs) {
+                println("< $output")
+            }
         } catch (exception: Throwable) {
             println(exception.message)
         }
@@ -35,12 +38,12 @@ fun createGame(): Game {
         interactable("door") {
             description { "A big heavy wooden front door, it's locked." }
 
-            onOpen { game, _ ->
+            onOpen { game, _, tell ->
                 if (this@interactable.hasFlag("unlocked")) {
-                    game.tell("You open the door of the manor and go inside.")
+                    tell("You open the door of the manor and go inside.")
                     game.goto("Manor Hallway")
                 } else {
-                    game.tell("You try to open the door, but it's locked.")
+                    tell("You try to open the door, but it's locked.")
                 }
             }
         }
@@ -48,8 +51,9 @@ fun createGame(): Game {
         item("key") {
             description { "A large golden key." }
 
-            onUse("door") { game, door ->
-                game.tell("The front door unlocks.")
+            onUse("door") { game, door, tell ->
+                tell("You use the key on the door.")
+                tell("The front door unlocks.")
                 door?.setFlag("unlocked")
             }
         }
