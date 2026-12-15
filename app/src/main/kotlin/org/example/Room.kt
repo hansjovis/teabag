@@ -1,0 +1,116 @@
+package org.example
+
+/**
+ * Thrown when an [Item] cannot be found in a [Room] that it is being removed from.
+ *
+ * @param item The item that was not present in the room.
+ */
+class ItemNotFoundInRoom(item: Item): Throwable("${item.name} is not in this room.")
+
+/**
+ * A location in a game containing interactable objects and items.
+ *
+ * @param name The name used to identify this room.
+ */
+class Room(val name: String) {
+    /**
+     * The interactables in this room, keyed by their names.
+     *
+     * This includes items as well as other objects, such as doors or statues.
+     */
+    val interactables = mutableMapOf<String, Interactable>()
+    
+    private var description: Room.() -> String = { "A non-descript room." }
+    
+    /**
+     * Build and return this room's description.
+     *
+     * @return The text produced by the configured description builder.
+     */
+    fun describe(): String {
+        return description()
+    }
+    
+    /**
+     * Configure how this room's description is built.
+     *
+     * The builder runs with this room as its receiver.
+     *
+     * @param build The builder that produces the room description.
+     */
+    fun description(build: Room.() -> String): Unit {
+        description = build
+    }
+    
+    /**
+     * Create and register an [Interactable] in this room.
+     *
+     * An existing interactable with the same name is replaced.
+     *
+     * @param name The name used to identify the interactable.
+     * @param build Configuration applied to the new interactable.
+     */
+    fun interactable(name: String, build: Interactable.() -> Unit) {
+        val interactable = Interactable(name)
+        interactable.build()
+        interactables[name] = interactable
+    }
+    
+    /**
+     * Check whether this room contains an interactable with the given name.
+     *
+     * @param interactableName The name to look up.
+     * @return `true` if an interactable with that name is present.
+     */
+    fun contains(interactableName: String): Boolean {
+        return interactables.containsKey(interactableName)
+    }
+    
+    /**
+     * Remove an item from this room.
+     *
+     * @param item The item to remove.
+     * @throws ItemNotFoundInRoom If the room does not contain an interactable with the item's name.
+     */
+    fun removeItem(item: Item) {
+        if (!contains(item.name))
+            throw ItemNotFoundInRoom(item)
+        interactables.remove(item.name)
+    }
+
+    /**
+     * Create and register an [Item] in this room.
+     *
+     * An existing interactable with the same name is replaced.
+     *
+     * @param name The name used to identify the item.
+     * @param build Configuration applied to the new item.
+     */
+    fun item(name: String, build: Item.() -> Unit) {
+        val item = Item(name)
+        item.build()
+        interactables[name] = item
+    }
+    
+    /**
+     * Resolve and execute an action described by the player's input.
+     *
+     * The subject and optional object are looked up first in this room and then in
+     * the player's inventory. The subject must be found in one of those locations.
+     *
+     * @param game The game in which the action is performed.
+     * @param input The parsed command to execute.
+     * @throws InvalidInput If the subject is not in this room or the player's inventory.
+     */
+    fun act(game: Game, input: Input) {
+        val (verb, subject, preposition, `object`) = input
+        
+        val subj = interactables[subject] ?: game.player.getItem(subject)
+        val obj = interactables[`object`] ?: game.player.getItem(`object`)
+        
+        if (subj == null)
+            throw InvalidInput("There is no $subject in this room or in your inventory.")
+
+        subj.doCommand(game, verb, obj)
+    }
+}

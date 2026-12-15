@@ -3,10 +3,13 @@ package org.example
 fun runGame(game: Game) {
     while (true) {
         println()
-        println("=== ${game.player.location?.name} ===")
-        println(game.player.location?.description)
+        print("""
+            === ${game.currentRoom?.name} ===
+            ${game.currentRoom?.describe()}
+            
+            What do you want to do?
+        """.trimIndent())
         println()
-        println("What do you want to do?")
         print("> ")
 
         try {
@@ -23,14 +26,17 @@ fun createGame(): Game {
     val game = Game("The Haunted Manor.")
 
     game.room("Front of the manor") {
-        description =
-            "You are standing in front of a large manor.\nThere is a mighty door in front of you.\nA large golden key lies on the floor."
+        description {
+            "You are standing in front of a large manor. " + 
+            "A mighty wooden door provides access to the building. " +
+            if (contains("key")) "There's a golden key in the dirt." else ""
+        }
 
         interactable("door") {
-            description = "A big heavy wooden front door."
+            description { "A big heavy wooden front door, it's locked." }
 
             onOpen { game, _ ->
-                if (game.hasFlag("manor front door unlocked")) {
+                if (this@interactable.hasFlag("unlocked")) {
                     game.tell("You open the door of the manor and go inside.")
                     game.goto("Manor Hallway")
                 } else {
@@ -40,17 +46,17 @@ fun createGame(): Game {
         }
 
         item("key") {
-            description = "A large golden key."
+            description { "A large golden key." }
 
-            onUse("door") { game, _ ->
+            onUse("door") { game, door ->
                 game.tell("The front door unlocks.")
-                game.setFlag("manor front door unlocked", true)
+                door?.setFlag("unlocked")
             }
         }
     }
 
     game.room("Manor Hallway") {
-        description = "A gigantic hallway."
+        description { "A gigantic hallway." }
     }
 
     game.goto("Front of the manor")
