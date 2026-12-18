@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * Tell the player something. For example the result of an interaction.

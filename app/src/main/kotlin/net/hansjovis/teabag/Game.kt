@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * Thrown when a room cannot be found in a game's room registry.

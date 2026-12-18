@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 typealias Object = String
 

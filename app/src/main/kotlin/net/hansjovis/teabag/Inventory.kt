@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * Thrown when an item is removed from an inventory that does not contain it.

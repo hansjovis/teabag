@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * Exception thrown when the entered command input is invalid.

@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * The player character, including their current location and inventory.

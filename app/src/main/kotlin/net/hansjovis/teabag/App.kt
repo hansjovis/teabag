@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 fun runGame(game: Game) {
     while (true) {

@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * Thrown when an [Item] cannot be found in a [Room] that it is being removed from.

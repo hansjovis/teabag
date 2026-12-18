@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * Something that the [Player] can do to/with an [Interactable].
@@ -21,9 +21,9 @@ enum class Verb {
         fun parse(value: String): Verb {
             val normalized = value.uppercase()
             try {
-                return Verb.valueOf(normalized)
+                return valueOf(normalized)
             } catch (exception: IllegalArgumentException) {
-                throw IllegalArgumentException("$value is not a valid verb, choose one of ${Verb.entries.joinToString(", ")}.")
+                throw IllegalArgumentException("$value is not a valid verb, choose one of ${entries.joinToString(", ")}.")
             }
         }
     }

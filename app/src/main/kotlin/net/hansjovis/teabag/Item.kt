@@ -1,4 +1,4 @@
-package org.example
+package net.hansjovis.teabag
 
 /**
  * An [Item] is an [Interactable] that can be picked up and dropped.
