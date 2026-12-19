@@ -20,7 +20,7 @@ class Room(val name: String) {
      */
     val interactables = mutableMapOf<String, Interactable>()
     
-    private var description = description { "A non-descript room." }
+    private var description: Room.() -> String = { "A non-descript room." }
     
     /**
      * Build and return this room's description.
