@@ -32,7 +32,12 @@ fun createGame(): Game {
         description {
             "You are standing in front of a large manor. " + 
             "A mighty wooden door provides access to the building. " +
-            if (contains("key")) "There's a golden key in the dirt." else ""
+            "To the east is a spooky graveyard. "
+        }
+
+        onGo("east") { game, _, tell ->
+            tell("You are moving east.")
+            game.movePlayerTo("graveyard")
         }
 
         interactable("door") {
@@ -47,7 +52,23 @@ fun createGame(): Game {
                 }
             }
         }
+    }
 
+    game.room("Manor Hallway") {
+        description { "A gigantic hallway." }
+    }
+
+    game.room("graveyard") {
+        description { 
+            "A spooky graveyard. To the west is the front of the manor." + 
+            if (contains("key")) "There's a golden key in the dirt." else "" 
+        }
+        
+        onGo("west") { game, _, tell ->
+            tell("You are moving west.")
+            game.movePlayerTo("Front of the manor")
+        }
+        
         item("key") {
             description { "A large golden key." }
 
@@ -57,10 +78,6 @@ fun createGame(): Game {
                 door?.setFlag("unlocked")
             }
         }
-    }
-
-    game.room("Manor Hallway") {
-        description { "A gigantic hallway." }
     }
 
     game.movePlayerTo("Front of the manor")

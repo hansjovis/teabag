@@ -8,6 +8,7 @@ enum class Verb {
     EAT,
     PICKUP,
     DROP,
+    GO,
     USE;
     
     override fun toString(): String = this.name.lowercase()

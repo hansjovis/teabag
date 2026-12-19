@@ -19,6 +19,8 @@ class Room(val name: String) {
      * This includes items as well as other objects, such as doors or statues.
      */
     val interactables = mutableMapOf<String, Interactable>()
+
+    val commandHandlers = mutableMapOf<Pair<Verb, Object?>, CommandHandler>()
     
     private var description: Room.() -> String = { "A non-descript room." }
     
@@ -100,6 +102,16 @@ class Room(val name: String) {
         item.build()
         interactables[name] = item
     }
+
+    /**
+     * Register actions to handle the [Verb.OPEN] verb for this [Room].
+     *
+     * @param direction The direction name that triggers the actions.
+     * @param actions The actions to execute when the command matches.
+     */
+    fun onGo(direction: String, actions: Actions) {
+        commandHandlers[Pair(Verb.GO, direction)] = CommandHandler(Verb.GO, direction, actions)
+    }
     
     /**
      * Resolve and execute an action described by the player's input.
@@ -116,6 +128,12 @@ class Room(val name: String) {
         
         val subj = interactables[subject] ?: game.player.getItem(subject)
         val obj = interactables[`object`] ?: game.player.getItem(`object`)
+        
+        // Try to resolve the command with the command handlers attached to this room first.
+        if (commandHandlers.containsKey(Pair(verb, subject))) {
+            val handler = commandHandlers[Pair(verb, subject)]
+            return handler!!.execute(game, obj)
+        }
         
         if (subj == null)
             throw InvalidCommandInput("There is no $subject in this room or in your inventory.")
