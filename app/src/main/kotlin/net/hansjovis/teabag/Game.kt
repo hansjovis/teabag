@@ -24,7 +24,7 @@ class Game(val name: String) {
     val player = Player(Room("An empty room."))
     
     /**
-     * The room the player is currently in, or `null` if they have no location.
+     * The room the player is currently in.
      */
     val currentRoom: Room
         get() = player.location
@@ -49,7 +49,7 @@ class Game(val name: String) {
      * @param roomId The identifier of the room to enter.
      * @throws InvalidRoom If no room is registered with that identifier.
      */
-    fun goto(roomId: String) {
+    fun movePlayerTo(roomId: String) {
         player.goto(rooms.getOrElse(roomId) {
             throw InvalidRoom(roomId)
         })
@@ -63,7 +63,7 @@ class Game(val name: String) {
      */
     fun drop(item: Item) {
         player.drop(item)
-        currentRoom.interactables[item.name] = item
+        currentRoom.addItem(item)
     }
     
     /**
@@ -82,6 +82,7 @@ class Game(val name: String) {
      *
      * @param input The parsed command to execute.
      * @throws InvalidCommandInput If the command's subject cannot be found in the room or inventory.
+     * @returns A list of outputs to show to the player.
      */
     fun act(input: CommandInput): List<String> {
         return currentRoom.act(this, input)

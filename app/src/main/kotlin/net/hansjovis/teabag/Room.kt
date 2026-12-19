@@ -20,7 +20,7 @@ class Room(val name: String) {
      */
     val interactables = mutableMapOf<String, Interactable>()
     
-    private var description: Room.() -> String = { "A non-descript room." }
+    private var description = description { "A non-descript room." }
     
     /**
      * Build and return this room's description.
@@ -76,6 +76,15 @@ class Room(val name: String) {
         if (!contains(item.name))
             throw ItemNotFoundInRoom(item)
         interactables.remove(item.name)
+    }
+    
+    /**
+     * Adds an item to this room.
+     * 
+     * @param item The item to add.
+     */
+    fun addItem(item: Item) {
+        interactables[item.name] = item
     }
 
     /**

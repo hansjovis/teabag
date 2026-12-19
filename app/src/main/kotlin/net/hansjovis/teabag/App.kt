@@ -41,7 +41,7 @@ fun createGame(): Game {
             onOpen { game, _, tell ->
                 if (this@interactable.hasFlag("unlocked")) {
                     tell("You open the door of the manor and go inside.")
-                    game.goto("Manor Hallway")
+                    game.movePlayerTo("Manor Hallway")
                 } else {
                     tell("You try to open the door, but it's locked.")
                 }
@@ -63,7 +63,7 @@ fun createGame(): Game {
         description { "A gigantic hallway." }
     }
 
-    game.goto("Front of the manor")
+    game.movePlayerTo("Front of the manor")
     
     return game
 }
