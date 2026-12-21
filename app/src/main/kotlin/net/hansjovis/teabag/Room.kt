@@ -23,7 +23,7 @@ class Room(name: String) : Interactable(name), Iterable<Interactable> {
     init {
         description { "A non-descript room." }
     }
-    
+
     fun direction(
         name: String,
         build: Interactable.() -> Unit,
@@ -116,13 +116,13 @@ class Room(name: String) : Interactable(name), Iterable<Interactable> {
         @Suppress("DestructuringDeclarationWithTooManyEntries")
             val (verb, subject, preposition, `object`) = input
 
-        val subj = if (subject == "room") this else interactables[subject] ?: game.player.getItem(subject)
-        val obj = if (`object` == "room") this else interactables[`object`] ?: game.player.getItem(`object`)
+        val subj = if (subject == name) this else interactables[subject] ?: game.player.getItem(subject)
+        val obj = if (`object` == name) this else interactables[`object`] ?: game.player.getItem(`object`)
 
         if (subj == null) {
             throw InvalidCommandInput("There is no $subject in this room or in your inventory.")
         }
-        
+
         if (interactables[`object`] == null && `object` != null) {
             throw InvalidCommandInput("There is no $`object` in this room or in your inventory.")
         }

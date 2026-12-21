@@ -18,8 +18,7 @@ typealias Actions = CommandHandler.(game: Game, obj: Interactable?, tell: Tell) 
  * @param actions The actions to run when this handler is executed.
  */
 class CommandHandler(
-    val verb: Verb,
-    val obj: String? = null,
+    val command: CommandInput,
     val actions: Actions,
 ) {
     /**

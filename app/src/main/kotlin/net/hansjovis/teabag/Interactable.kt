@@ -12,13 +12,6 @@ open class Interactable(val name: String) {
     val flags = mutableSetOf<String>()
 
     private var description: Interactable.() -> String = { "a non-descript object" }
-    
-    init {
-        onInvestigate {
-                game, _, tell ->
-            tell(describe())
-        }
-    }
 
     /**
      * Build and return this interactable's description.
@@ -57,7 +50,7 @@ open class Interactable(val name: String) {
         val objectName = obj?.name
 
         val defaultHandler =
-            CommandHandler(verb, objectName) {
+            CommandHandler(CommandInput(verb, name, "with", objectName)) {
                     game, obj, tell ->
                 tell("You try to $verb the $name, but it does not work.")
             }
@@ -75,10 +68,15 @@ open class Interactable(val name: String) {
      */
     fun on(
         verb: Verb,
+        preposition: String? = null,
         obj: String? = null,
         actions: Actions,
     ) {
-        commandHandlers[Pair(verb, obj)] = CommandHandler(verb, obj, actions)
+        commandHandlers[Pair(verb, obj)] =
+            CommandHandler(
+                CommandInput(verb, name, preposition, obj),
+                actions,
+            )
     }
 
     /**
@@ -90,11 +88,16 @@ open class Interactable(val name: String) {
      */
     fun on(
         verbId: String,
+        preposition: String? = null,
         obj: String? = null,
         actions: Actions,
     ) {
         val verb = Verb.parse(verbId)
-        commandHandlers[Pair(verb, obj)] = CommandHandler(verb, obj, actions)
+        commandHandlers[Pair(verb, obj)] =
+            CommandHandler(
+                CommandInput(verb, name, preposition, obj),
+                actions,
+            )
     }
 
     /**
@@ -153,7 +156,7 @@ fun Interactable.onOpen(
     obj: String? = null,
     actions: Actions,
 ) {
-    commandHandlers[Pair(Verb.OPEN, obj)] = CommandHandler(Verb.OPEN, obj, actions)
+    on(Verb.OPEN, "with", obj, actions)
 }
 
 /**
@@ -166,7 +169,7 @@ fun Interactable.onUse(
     obj: String? = null,
     actions: Actions,
 ) {
-    commandHandlers[Pair(Verb.USE, obj)] = CommandHandler(Verb.USE, obj, actions)
+    on(Verb.USE, "on", obj, actions)
 }
 
 /**
@@ -179,7 +182,7 @@ fun Interactable.onInvestigate(
     obj: String? = null,
     actions: Actions,
 ) {
-    commandHandlers[Pair(Verb.INVESTIGATE, obj)] = CommandHandler(Verb.INVESTIGATE, obj, actions)
+    on(Verb.INVESTIGATE, "with", obj, actions)
 }
 
 /**
@@ -192,6 +195,5 @@ fun Interactable.onTravel(
     obj: String? = null,
     actions: Actions,
 ) {
-    commandHandlers[Pair(Verb.TRAVEL, obj)] = CommandHandler(Verb.TRAVEL, obj, actions)
+    on(Verb.TRAVEL, "by", obj, actions)
 }
-

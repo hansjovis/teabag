@@ -40,13 +40,13 @@ fun runGame(game: Game) {
 fun createGame(): Game {
     val game = Game("The Haunted Manor.")
 
-    game.room("Front of the manor") {
+    game.room("yard") {
         description {
             "You are standing in front of a large manor. " +
                 "A mighty wooden door provides access to the building. " +
                 "To the east is a spooky graveyard. "
         }
-        
+
         direction("east") {
             onTravel { game, direction, tell ->
                 tell("You are traveling east, to the graveyard.")
@@ -60,7 +60,7 @@ fun createGame(): Game {
             onOpen { game, _, tell ->
                 if (this@interactable.hasFlag("unlocked")) {
                     tell("You open the door of the manor and go inside.")
-                    game.movePlayerTo("Manor Hallway")
+                    game.movePlayerTo("hallway")
                 } else {
                     tell("You try to open the door, but it's locked.")
                 }
@@ -68,7 +68,7 @@ fun createGame(): Game {
         }
     }
 
-    game.room("Manor Hallway") {
+    game.room("hallway") {
         description { "A gigantic hallway." }
     }
 
@@ -77,11 +77,11 @@ fun createGame(): Game {
             "A spooky graveyard. To the west is the front of the manor." +
                 if (contains("key")) " There's a golden key in the dirt." else ""
         }
-        
+
         direction("west") {
             onTravel { game, direction, tell ->
                 tell("You are traveling west, to the front of the manor.")
-                game.movePlayerTo("Front of the manor")
+                game.movePlayerTo("yard")
             }
         }
 
@@ -96,7 +96,7 @@ fun createGame(): Game {
         }
     }
 
-    game.movePlayerTo("Front of the manor")
+    game.movePlayerTo("yard")
 
     return game
 }

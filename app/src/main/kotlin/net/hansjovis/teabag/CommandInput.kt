@@ -34,4 +34,11 @@ data class CommandInput(
             return CommandInput(verb, subject, preposition, obj)
         }
     }
+
+    override fun toString(): String {
+        if (`object` != null) {
+            return "${verb.name.lowercase()} $subject $preposition $`object`"
+        }
+        return "${verb.name.lowercase()} $subject"
+    }
 }
