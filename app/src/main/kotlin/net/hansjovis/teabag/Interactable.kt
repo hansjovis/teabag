@@ -16,7 +16,7 @@ open class Interactable(val name: String) {
     init {
         onInvestigate {
                 game, _, tell ->
-            tell("You investigate the $name. It looks like " + describe())
+            tell(describe())
         }
     }
 
@@ -181,3 +181,17 @@ fun Interactable.onInvestigate(
 ) {
     commandHandlers[Pair(Verb.INVESTIGATE, obj)] = CommandHandler(Verb.INVESTIGATE, obj, actions)
 }
+
+/**
+ * Register actions to handle the [Verb.GO] verb for this [Interactable].
+ *
+ * @param object The object name that triggers the actions, or `null`.
+ * @param actions The actions to execute when the go command matches.
+ */
+fun Interactable.onGo(
+    obj: String? = null,
+    actions: Actions,
+) {
+    commandHandlers[Pair(Verb.GO, obj)] = CommandHandler(Verb.GO, obj, actions)
+}
+

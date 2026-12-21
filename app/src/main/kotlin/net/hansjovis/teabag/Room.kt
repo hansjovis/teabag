@@ -12,7 +12,7 @@ class ItemNotFoundInRoom(item: Item) : Throwable("${item.name} is not in this ro
  *
  * @param name The name used to identify this room.
  */
-class Room(val name: String) : Iterable<Interactable> {
+class Room(name: String) : Interactable(name), Iterable<Interactable> {
     /**
      * The interactables in this room, keyed by their names.
      *
@@ -20,28 +20,17 @@ class Room(val name: String) : Iterable<Interactable> {
      */
     val interactables = mutableMapOf<String, Interactable>()
 
-    val commandHandlers = mutableMapOf<Pair<Verb, Object?>, CommandHandler>()
-
-    private var description: Room.() -> String = { "A non-descript room." }
-
-    /**
-     * Build and return this room's description.
-     *
-     * @return The text produced by the configured description builder.
-     */
-    fun describe(): String {
-        return description()
+    init {
+        description { "A non-descript room." }
     }
-
-    /**
-     * Configure how this room's description is built.
-     *
-     * The builder runs with this room as its receiver.
-     *
-     * @param build The builder that produces the room description.
-     */
-    fun description(build: Room.() -> String) {
-        description = build
+    
+    fun direction(
+        name: String,
+        build: Interactable.() -> Unit,
+    ) {
+        val interactable = Interactable(name)
+        interactable.build()
+        interactables[name] = interactable
     }
 
     /**
@@ -111,19 +100,6 @@ class Room(val name: String) : Iterable<Interactable> {
     }
 
     /**
-     * Register actions to handle the [Verb.OPEN] verb for this [Room].
-     *
-     * @param direction The direction name that triggers the actions.
-     * @param actions The actions to execute when the command matches.
-     */
-    fun onGo(
-        direction: String,
-        actions: Actions,
-    ) {
-        commandHandlers[Pair(Verb.GO, direction)] = CommandHandler(Verb.GO, direction, actions)
-    }
-
-    /**
      * Resolve and execute an action described by the player's input.
      *
      * The subject and optional object are looked up first in this room and then in
@@ -140,14 +116,8 @@ class Room(val name: String) : Iterable<Interactable> {
         @Suppress("DestructuringDeclarationWithTooManyEntries")
             val (verb, subject, preposition, `object`) = input
 
-        val subj = interactables[subject] ?: game.player.getItem(subject)
-        val obj = interactables[`object`] ?: game.player.getItem(`object`)
-
-        // Try to resolve the command with the command handlers attached to this room first.
-        if (commandHandlers.containsKey(Pair(verb, subject))) {
-            val handler = commandHandlers[Pair(verb, subject)]
-            return handler!!.execute(game, obj)
-        }
+        val subj = if (subject == "room") this else interactables[subject] ?: game.player.getItem(subject)
+        val obj = if (`object` == "room") this else interactables[`object`] ?: game.player.getItem(`object`)
 
         if (subj == null) {
             throw InvalidCommandInput("There is no $subject in this room or in your inventory.")

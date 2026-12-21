@@ -46,10 +46,12 @@ fun createGame(): Game {
                 "A mighty wooden door provides access to the building. " +
                 "To the east is a spooky graveyard. "
         }
-
-        onGo("east") { game, _, tell ->
-            tell("You are moving east.")
-            game.movePlayerTo("graveyard")
+        
+        direction("east") {
+            onGo { game, direction, tell ->
+                tell("You are going east, to the graveyard.")
+                game.movePlayerTo("graveyard")
+            }
         }
 
         interactable("door") {
@@ -75,10 +77,12 @@ fun createGame(): Game {
             "A spooky graveyard. To the west is the front of the manor." +
                 if (contains("key")) " There's a golden key in the dirt." else ""
         }
-
-        onGo("west") { game, _, tell ->
-            tell("You are moving west.")
-            game.movePlayerTo("Front of the manor")
+        
+        direction("west") {
+            onGo { game, direction, tell ->
+                tell("You are going west, to the front of the manor.")
+                game.movePlayerTo("Front of the manor")
+            }
         }
 
         item("key") {
