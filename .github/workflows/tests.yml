@@ -26,6 +26,9 @@ jobs:
       - name: Run linting
         run: ./gradlew ktlintCheck
 
+      - name: Run static analysis
+        run: ./gradlew detekt
+
       - name: Run tests
         run: ./gradlew test
 

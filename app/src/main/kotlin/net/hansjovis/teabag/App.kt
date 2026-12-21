@@ -28,7 +28,10 @@ fun runGame(game: Game) {
             for (output in outputs) {
                 println("< $output")
             }
-        } catch (exception: Throwable) {
+        } catch (
+            @Suppress("TooGenericExceptionCaught")
+            exception: Throwable,
+        ) {
             println(exception.message)
         }
     }

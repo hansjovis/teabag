@@ -17,6 +17,9 @@ plugins {
 
     // For linting.
     id("org.jlleitschuh.gradle.ktlint") version "12.1.2"
+
+    // For static analysis.
+    id("io.gitlab.arturbosch.detekt") version "1.23.7"
 }
 
 repositories {
@@ -50,6 +53,11 @@ java {
 application {
     // Define the main class for the application.
     mainClass = "net.hansjovis.teabag.AppKt"
+}
+
+detekt {
+    config.setFrom("$rootDir/config/detekt.yml")
+    buildUponDefaultConfig = true
 }
 
 tasks.named<JavaExec>("run") {

@@ -15,16 +15,21 @@ data class CommandInput(
     val `object`: String?,
 ) {
     companion object {
+        const val VERB_INDEX = 0
+        const val SUBJECT_INDEX = 1
+        const val PREPOSITION_INDEX = 2
+        const val OBJECT_INDEX = 3
+
         fun parse(input: String): CommandInput {
             val p = input.split(" ")
 
-            val verbId = p.getOrNull(0) ?: throw InvalidCommandInput("Your input is missing a verb.")
+            val verbId = p.getOrNull(VERB_INDEX) ?: throw InvalidCommandInput("Your input is missing a verb.")
 
             val verb = Verb.parse(verbId)
 
-            val subject = p.getOrNull(1) ?: throw InvalidCommandInput("Missing subject")
-            val preposition = p.getOrNull(2)
-            val obj = p.getOrNull(3)
+            val subject = p.getOrNull(SUBJECT_INDEX) ?: throw InvalidCommandInput("Missing subject")
+            val preposition = p.getOrNull(PREPOSITION_INDEX)
+            val obj = p.getOrNull(OBJECT_INDEX)
 
             return CommandInput(verb, subject, preposition, obj)
         }

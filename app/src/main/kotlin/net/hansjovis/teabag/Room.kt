@@ -137,7 +137,8 @@ class Room(val name: String) : Iterable<Interactable> {
         game: Game,
         input: CommandInput,
     ): List<String> {
-        val (verb, subject, preposition, `object`) = input
+        @Suppress("DestructuringDeclarationWithTooManyEntries")
+            val (verb, subject, preposition, `object`) = input
 
         val subj = interactables[subject] ?: game.player.getItem(subject)
         val obj = interactables[`object`] ?: game.player.getItem(`object`)

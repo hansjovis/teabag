@@ -25,7 +25,10 @@ enum class Verb {
             try {
                 return valueOf(normalized)
             } catch (exception: IllegalArgumentException) {
-                throw IllegalArgumentException("$value is not a valid verb, choose one of ${entries.joinToString(", ")}.")
+                throw IllegalArgumentException(
+                    "$value is not a valid verb, choose one of ${entries.joinToString(", ")}.",
+                    exception,
+                )
             }
         }
     }

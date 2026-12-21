@@ -8,7 +8,7 @@ typealias Tell = (message: String) -> Boolean
 /**
  * Actions run by a [CommandHandler], with the handler as the receiver.
  */
-typealias Actions = CommandHandler.(game: Game, `object`: Interactable?, tell: Tell) -> Unit
+typealias Actions = CommandHandler.(game: Game, obj: Interactable?, tell: Tell) -> Unit
 
 /**
  * Associates a verb and optional object name with actions to execute.
@@ -19,7 +19,7 @@ typealias Actions = CommandHandler.(game: Game, `object`: Interactable?, tell: T
  */
 class CommandHandler(
     val verb: Verb,
-    val `object`: String? = null,
+    val obj: String? = null,
     val actions: Actions,
 ) {
     /**
@@ -30,11 +30,11 @@ class CommandHandler(
      */
     fun execute(
         game: Game,
-        `object`: Interactable?,
+        obj: Interactable?,
     ): List<String> {
         var messages = mutableListOf<String>()
         val tell: Tell = { message -> messages.add(message) }
-        this.actions(game, `object`, tell)
+        this.actions(game, obj, tell)
         return messages
     }
 }

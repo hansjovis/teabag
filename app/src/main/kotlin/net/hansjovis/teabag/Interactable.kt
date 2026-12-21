@@ -3,7 +3,8 @@ package net.hansjovis.teabag
 typealias Object = String
 
 /**
- * An [Interactable] is a thing in a [Room] that can be interacted with using a [Verb] (e.g. opened, picked up, talked to).
+ * An [Interactable] is a thing in a [Room] that can be interacted with using
+ * a [Verb] (e.g. opened, picked up, talked to).
  */
 open class Interactable(val name: String) {
     var commandHandlers = mutableMapOf<Pair<Verb, Object?>, CommandHandler>()
@@ -44,9 +45,9 @@ open class Interactable(val name: String) {
     fun doCommand(
         game: Game,
         verb: Verb,
-        `object`: Interactable?,
+        obj: Interactable?,
     ): List<String> {
-        val objectName = `object`?.name
+        val objectName = obj?.name
 
         val defaultHandler =
             CommandHandler(verb, objectName) {
@@ -55,7 +56,7 @@ open class Interactable(val name: String) {
             }
 
         val handler = commandHandlers.getOrDefault(Pair(verb, objectName), defaultHandler)
-        return handler.execute(game, `object`)
+        return handler.execute(game, obj)
     }
 
     /**
@@ -67,10 +68,10 @@ open class Interactable(val name: String) {
      */
     fun on(
         verb: Verb,
-        `object`: String? = null,
+        obj: String? = null,
         actions: Actions,
     ) {
-        commandHandlers[Pair(verb, `object`)] = CommandHandler(verb, `object`, actions)
+        commandHandlers[Pair(verb, obj)] = CommandHandler(verb, obj, actions)
     }
 
     /**
@@ -82,11 +83,11 @@ open class Interactable(val name: String) {
      */
     fun on(
         verbId: String,
-        `object`: String? = null,
+        obj: String? = null,
         actions: Actions,
     ) {
         val verb = Verb.parse(verbId)
-        commandHandlers[Pair(verb, `object`)] = CommandHandler(verb, `object`, actions)
+        commandHandlers[Pair(verb, obj)] = CommandHandler(verb, obj, actions)
     }
 
     /**
@@ -142,10 +143,10 @@ open class Interactable(val name: String) {
  * @param actions The actions to execute when the open command matches.
  */
 fun Interactable.onOpen(
-    `object`: String? = null,
+    obj: String? = null,
     actions: Actions,
 ) {
-    commandHandlers[Pair(Verb.OPEN, `object`)] = CommandHandler(Verb.OPEN, `object`, actions)
+    commandHandlers[Pair(Verb.OPEN, obj)] = CommandHandler(Verb.OPEN, obj, actions)
 }
 
 /**
@@ -155,8 +156,8 @@ fun Interactable.onOpen(
  * @param actions The actions to execute when the use command matches.
  */
 fun Interactable.onUse(
-    `object`: String? = null,
+    obj: String? = null,
     actions: Actions,
 ) {
-    commandHandlers[Pair(Verb.USE, `object`)] = CommandHandler(Verb.USE, `object`, actions)
+    commandHandlers[Pair(Verb.USE, obj)] = CommandHandler(Verb.USE, obj, actions)
 }
