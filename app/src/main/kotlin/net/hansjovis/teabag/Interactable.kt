@@ -188,10 +188,10 @@ fun Interactable.onInvestigate(
  * @param object The object name that triggers the actions, or `null`.
  * @param actions The actions to execute when the go command matches.
  */
-fun Interactable.onGo(
+fun Interactable.onTravel(
     obj: String? = null,
     actions: Actions,
 ) {
-    commandHandlers[Pair(Verb.GO, obj)] = CommandHandler(Verb.GO, obj, actions)
+    commandHandlers[Pair(Verb.TRAVEL, obj)] = CommandHandler(Verb.TRAVEL, obj, actions)
 }
 

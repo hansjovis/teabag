@@ -8,7 +8,7 @@ enum class Verb {
     EAT,
     PICKUP,
     DROP,
-    GO,
+    TRAVEL,
     USE,
     INVESTIGATE,
     ;

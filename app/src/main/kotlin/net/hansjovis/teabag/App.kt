@@ -48,8 +48,8 @@ fun createGame(): Game {
         }
         
         direction("east") {
-            onGo { game, direction, tell ->
-                tell("You are going east, to the graveyard.")
+            onTravel { game, direction, tell ->
+                tell("You are traveling east, to the graveyard.")
                 game.movePlayerTo("graveyard")
             }
         }
@@ -79,8 +79,8 @@ fun createGame(): Game {
         }
         
         direction("west") {
-            onGo { game, direction, tell ->
-                tell("You are going west, to the front of the manor.")
+            onTravel { game, direction, tell ->
+                tell("You are traveling west, to the front of the manor.")
                 game.movePlayerTo("Front of the manor")
             }
         }
