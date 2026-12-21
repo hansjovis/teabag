@@ -5,14 +5,14 @@ package net.hansjovis.teabag
  *
  * @param item The item that was not present.
  */
-class ItemNotInInventory(item: Item): Throwable("Inventory does not contain ${item.name}.")
+class ItemNotInInventory(item: Item) : Throwable("Inventory does not contain ${item.name}.")
 
 /**
  * A collection of items carried by a player.
  */
-class Inventory: Iterable<Item> {
+class Inventory : Iterable<Item> {
     private val items = mutableListOf<Item>()
-    
+
     /**
      * Add an item to this inventory.
      *
@@ -21,7 +21,7 @@ class Inventory: Iterable<Item> {
     fun add(item: Item) {
         items.add(item)
     }
-    
+
     /**
      * Remove items with the given item's name from this inventory.
      *
@@ -29,11 +29,12 @@ class Inventory: Iterable<Item> {
      * @throws ItemNotInInventory If this inventory contains no item with the given name.
      */
     fun remove(item: Item) {
-        if (!has(item))
+        if (!has(item)) {
             throw ItemNotInInventory(item)
+        }
         items.removeIf { it.name == item.name }
     }
-    
+
     /**
      * Check whether this inventory contains an item with the same name as the given item.
      *
@@ -43,7 +44,7 @@ class Inventory: Iterable<Item> {
     fun has(item: Item): Boolean {
         return items.any { it.name == item.name }
     }
-    
+
     /**
      * Check whether this inventory contains an item with the given name.
      *
@@ -53,7 +54,7 @@ class Inventory: Iterable<Item> {
     fun has(itemName: String): Boolean {
         return items.any { it.name == itemName }
     }
-    
+
     /**
      * Find the first item in this inventory with the given name.
      *
@@ -63,7 +64,7 @@ class Inventory: Iterable<Item> {
     fun get(itemName: String): Item? {
         return items.find { it.name == itemName }
     }
-    
+
     override fun iterator(): Iterator<Item> {
         return items.iterator()
     }

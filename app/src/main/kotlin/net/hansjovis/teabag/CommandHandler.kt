@@ -20,7 +20,7 @@ typealias Actions = CommandHandler.(game: Game, `object`: Interactable?, tell: T
 class CommandHandler(
     val verb: Verb,
     val `object`: String? = null,
-    val actions: Actions
+    val actions: Actions,
 ) {
     /**
      * Run this handler's actions.
@@ -28,7 +28,10 @@ class CommandHandler(
      * @param game The game in which the command is being executed.
      * @param object The interactable supplied as the command's object, or `null`.
      */
-    fun execute(game: Game, `object`: Interactable?): List<String> {
+    fun execute(
+        game: Game,
+        `object`: Interactable?,
+    ): List<String> {
         var messages = mutableListOf<String>()
         val tell: Tell = { message -> messages.add(message) }
         this.actions(game, `object`, tell)

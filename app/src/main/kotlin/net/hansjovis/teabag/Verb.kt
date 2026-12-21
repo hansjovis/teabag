@@ -9,14 +9,15 @@ enum class Verb {
     PICKUP,
     DROP,
     GO,
-    USE;
-    
+    USE,
+    ;
+
     override fun toString(): String = this.name.lowercase()
-    
+
     companion object {
         /**
          * Parse's a string value to a [Verb].
-         * 
+         *
          * Note that parsing is case insensitive.
          */
         fun parse(value: String): Verb {

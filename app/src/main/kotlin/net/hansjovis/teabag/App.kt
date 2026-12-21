@@ -2,20 +2,22 @@ package net.hansjovis.teabag
 
 /**
  * Simple CLI runner of the game.
- * 
+ *
  * Input and output goes through the command line.
- * 
+ *
  * @param game The game to run.
  */
 fun runGame(game: Game) {
     while (true) {
         println()
-        print("""
+        print(
+            """
             === ${game.currentRoom.name} ===
             ${game.currentRoom.describe()}
             
             What do you want to do?
-        """.trimIndent())
+            """.trimIndent(),
+        )
         println()
         print("> ")
 
@@ -37,9 +39,9 @@ fun createGame(): Game {
 
     game.room("Front of the manor") {
         description {
-            "You are standing in front of a large manor. " + 
-            "A mighty wooden door provides access to the building. " +
-            "To the east is a spooky graveyard. "
+            "You are standing in front of a large manor. " +
+                "A mighty wooden door provides access to the building. " +
+                "To the east is a spooky graveyard. "
         }
 
         onGo("east") { game, _, tell ->
@@ -66,16 +68,16 @@ fun createGame(): Game {
     }
 
     game.room("graveyard") {
-        description { 
-            "A spooky graveyard. To the west is the front of the manor." + 
-            if (contains("key")) "There's a golden key in the dirt." else "" 
+        description {
+            "A spooky graveyard. To the west is the front of the manor." +
+                if (contains("key")) "There's a golden key in the dirt." else ""
         }
-        
+
         onGo("west") { game, _, tell ->
             tell("You are moving west.")
             game.movePlayerTo("Front of the manor")
         }
-        
+
         item("key") {
             description { "A large golden key." }
 
@@ -88,7 +90,7 @@ fun createGame(): Game {
     }
 
     game.movePlayerTo("Front of the manor")
-    
+
     return game
 }
 

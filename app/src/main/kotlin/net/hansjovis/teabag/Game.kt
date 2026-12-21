@@ -5,7 +5,7 @@ package net.hansjovis.teabag
  *
  * @param roomId The identifier of the room that was not found.
  */
-class InvalidRoom(roomId: String): Throwable("Invalid room: $roomId")
+class InvalidRoom(roomId: String) : Throwable("Invalid room: $roomId")
 
 /**
  * A game world containing rooms and the player who explores them.
@@ -22,7 +22,7 @@ class Game(val name: String) {
      * The player character in this game.
      */
     val player = Player(Room("An empty room."))
-    
+
     /**
      * The room the player is currently in.
      */
@@ -37,12 +37,15 @@ class Game(val name: String) {
      * @param id The identifier used to register the room.
      * @param build Configuration applied to the new room.
      */
-    fun room(id: String, build: Room.() -> Unit) {
+    fun room(
+        id: String,
+        build: Room.() -> Unit,
+    ) {
         val room = Room(id)
         room.build()
         rooms[id] = room
     }
-    
+
     /**
      * Move the player to a registered room.
      *
@@ -50,11 +53,13 @@ class Game(val name: String) {
      * @throws InvalidRoom If no room is registered with that identifier.
      */
     fun movePlayerTo(roomId: String) {
-        player.goto(rooms.getOrElse(roomId) {
-            throw InvalidRoom(roomId)
-        })
+        player.goto(
+            rooms.getOrElse(roomId) {
+                throw InvalidRoom(roomId)
+            },
+        )
     }
-    
+
     /**
      * Remove an item from the player's inventory and place it in the current room.
      *
@@ -65,7 +70,7 @@ class Game(val name: String) {
         player.drop(item)
         currentRoom.addItem(item)
     }
-    
+
     /**
      * Pick up an item, removing it from the current room when one is set.
      *

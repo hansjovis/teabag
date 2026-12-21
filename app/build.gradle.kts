@@ -14,6 +14,9 @@ plugins {
 
     // For generating documentation.
     id("org.jetbrains.dokka") version "2.3.0"
+
+    // For linting.
+    id("org.jlleitschuh.gradle.ktlint") version "12.1.2"
 }
 
 repositories {

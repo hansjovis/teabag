@@ -4,7 +4,6 @@ package net.hansjovis.teabag
  * The player character, including their current location and inventory.
  */
 class Player(var location: Room) {
-
     /**
      * The items the player is carrying.
      */
@@ -18,7 +17,7 @@ class Player(var location: Room) {
     fun goto(room: Room) {
         location = room
     }
-    
+
     /**
      * Add an item to the player's inventory.
      *
@@ -27,7 +26,7 @@ class Player(var location: Room) {
     fun pickup(item: Item) {
         inventory.add(item)
     }
-    
+
     /**
      * Remove an item from the player's inventory.
      *
@@ -37,7 +36,7 @@ class Player(var location: Room) {
     fun drop(item: Item) {
         inventory.remove(item)
     }
-    
+
     /**
      * Check whether the player has an item with the given name.
      *
@@ -47,7 +46,7 @@ class Player(var location: Room) {
     fun hasItem(itemName: String): Boolean {
         return inventory.has(itemName)
     }
-    
+
     /**
      * Find an item in the player's inventory by name.
      *
@@ -55,8 +54,9 @@ class Player(var location: Room) {
      * @return The matching item, or `null` if the name is `null` or no matching item is present.
      */
     fun getItem(itemName: String?): Item? {
-        if (itemName == null)
+        if (itemName == null) {
             return null
+        }
         return inventory.get(itemName)
     }
 }

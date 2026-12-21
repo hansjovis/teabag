@@ -7,11 +7,11 @@ typealias Object = String
  */
 open class Interactable(val name: String) {
     var commandHandlers = mutableMapOf<Pair<Verb, Object?>, CommandHandler>()
-    
+
     val flags = mutableSetOf<String>()
-    
+
     private var description: Interactable.() -> String = { "A non-descript room." }
-    
+
     /**
      * Build and return this interactable's description.
      *
@@ -20,7 +20,7 @@ open class Interactable(val name: String) {
     fun describe(): String {
         return description()
     }
-    
+
     /**
      * Configure how this interactable's description is built.
      *
@@ -28,7 +28,7 @@ open class Interactable(val name: String) {
      *
      * @param build The builder that produces the room description.
      */
-    fun description(build: Interactable.() -> String): Unit {
+    fun description(build: Interactable.() -> String) {
         description = build
     }
 
@@ -41,12 +41,18 @@ open class Interactable(val name: String) {
      * @param verb The [Verb] describing the attempted interaction.
      * @param object The [Interactable] used with the verb, or `null`.
      */
-    fun doCommand(game: Game, verb: Verb, `object`: Interactable?): List<String> {
+    fun doCommand(
+        game: Game,
+        verb: Verb,
+        `object`: Interactable?,
+    ): List<String> {
         val objectName = `object`?.name
 
-        val defaultHandler = CommandHandler(verb, objectName) {
-            game, obj, tell -> tell("You try to $verb the $name, but it does not work.")
-        }
+        val defaultHandler =
+            CommandHandler(verb, objectName) {
+                    game, obj, tell ->
+                tell("You try to $verb the $name, but it does not work.")
+            }
 
         val handler = commandHandlers.getOrDefault(Pair(verb, objectName), defaultHandler)
         return handler.execute(game, `object`)
@@ -59,10 +65,14 @@ open class Interactable(val name: String) {
      * @param object The object name that triggers the actions, or `null`.
      * @param actions The actions to execute when the command matches.
      */
-    fun on(verb: Verb, `object`: String? = null, actions: Actions) {
+    fun on(
+        verb: Verb,
+        `object`: String? = null,
+        actions: Actions,
+    ) {
         commandHandlers[Pair(verb, `object`)] = CommandHandler(verb, `object`, actions)
     }
-    
+
     /**
      * Register actions to handle a verb identified by a string.
      *
@@ -70,42 +80,50 @@ open class Interactable(val name: String) {
      * @param object The object name that triggers the actions, or `null`.
      * @param actions The actions to execute when the command matches.
      */
-    fun on(verbId: String, `object`: String? = null, actions: Actions) {
+    fun on(
+        verbId: String,
+        `object`: String? = null,
+        actions: Actions,
+    ) {
         val verb = Verb.parse(verbId)
         commandHandlers[Pair(verb, `object`)] = CommandHandler(verb, `object`, actions)
     }
-    
+
     /**
-     * Set a boolean flag on this [Interactable]. 
-     * 
+     * Set a boolean flag on this [Interactable].
+     *
      * Useful for saving the state of this [Interactable] after interaction by the player.
-     * 
+     *
      * @param flag The name of the flag to set.
      * @param value The value to set the flag to.
      */
-    fun setFlag(flag: String, value: Boolean) {
-        if (value)
+    fun setFlag(
+        flag: String,
+        value: Boolean,
+    ) {
+        if (value) {
             flags.add(flag)
-        else
+        } else {
             flags.remove(flag)
+        }
     }
-    
+
     /**
-     * Set a boolean flag on this [Interactable] to `true`. 
-     * 
+     * Set a boolean flag on this [Interactable] to `true`.
+     *
      * Useful for saving the state of this [Interactable] after interaction by the player.
-     * 
+     *
      * @param flag The name of the flag to set.
      */
     fun setFlag(flag: String) = setFlag(flag, true)
-    
+
     /**
      * Remove a boolean flag from this [Interactable].
      *
      * @param flag The name of the flag to remove.
      */
     fun removeFlag(flag: String) = setFlag(flag, false)
-    
+
     /**
      * Check whether this [Interactable] has a boolean flag set.
      *
@@ -123,7 +141,10 @@ open class Interactable(val name: String) {
  * @param object The object name that triggers the actions, or `null`.
  * @param actions The actions to execute when the open command matches.
  */
-fun Interactable.onOpen(`object`: String? = null, actions: Actions) {
+fun Interactable.onOpen(
+    `object`: String? = null,
+    actions: Actions,
+) {
     commandHandlers[Pair(Verb.OPEN, `object`)] = CommandHandler(Verb.OPEN, `object`, actions)
 }
 
@@ -133,6 +154,9 @@ fun Interactable.onOpen(`object`: String? = null, actions: Actions) {
  * @param object The object name that triggers the actions, or `null`.
  * @param actions The actions to execute when the use command matches.
  */
-fun Interactable.onUse(`object`: String? = null, actions: Actions) {
+fun Interactable.onUse(
+    `object`: String? = null,
+    actions: Actions,
+) {
     commandHandlers[Pair(Verb.USE, `object`)] = CommandHandler(Verb.USE, `object`, actions)
 }
