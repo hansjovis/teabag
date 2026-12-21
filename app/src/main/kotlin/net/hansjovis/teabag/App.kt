@@ -53,7 +53,7 @@ fun createGame(): Game {
         }
 
         interactable("door") {
-            description { "A big heavy wooden front door, it's locked." }
+            description { "a big heavy wooden front door, it's locked" }
 
             onOpen { game, _, tell ->
                 if (this@interactable.hasFlag("unlocked")) {
@@ -73,7 +73,7 @@ fun createGame(): Game {
     game.room("graveyard") {
         description {
             "A spooky graveyard. To the west is the front of the manor." +
-                if (contains("key")) "There's a golden key in the dirt." else ""
+                if (contains("key")) " There's a golden key in the dirt." else ""
         }
 
         onGo("west") { game, _, tell ->
@@ -82,7 +82,7 @@ fun createGame(): Game {
         }
 
         item("key") {
-            description { "A large golden key." }
+            description { "a large golden key" }
 
             onUse("door") { game, door, tell ->
                 tell("You use the key on the door.")

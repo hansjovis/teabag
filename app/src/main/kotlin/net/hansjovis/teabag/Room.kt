@@ -152,6 +152,10 @@ class Room(val name: String) : Iterable<Interactable> {
         if (subj == null) {
             throw InvalidCommandInput("There is no $subject in this room or in your inventory.")
         }
+        
+        if (interactables[`object`] == null && `object` != null) {
+            throw InvalidCommandInput("There is no $`object` in this room or in your inventory.")
+        }
 
         return subj.doCommand(game, verb, obj)
     }

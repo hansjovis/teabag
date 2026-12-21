@@ -10,6 +10,7 @@ enum class Verb {
     DROP,
     GO,
     USE,
+    INVESTIGATE,
     ;
 
     override fun toString(): String = this.name.lowercase()
