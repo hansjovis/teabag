@@ -10,7 +10,7 @@ class ItemNotInInventory(item: Item): Throwable("Inventory does not contain ${it
 /**
  * A collection of items carried by a player.
  */
-class Inventory {
+class Inventory: Iterable<Item> {
     private val items = mutableListOf<Item>()
     
     /**
@@ -62,5 +62,9 @@ class Inventory {
      */
     fun get(itemName: String): Item? {
         return items.find { it.name == itemName }
+    }
+    
+    override fun iterator(): Iterator<Item> {
+        return items.iterator()
     }
 }

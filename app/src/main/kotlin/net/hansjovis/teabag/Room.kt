@@ -12,7 +12,7 @@ class ItemNotFoundInRoom(item: Item): Throwable("${item.name} is not in this roo
  *
  * @param name The name used to identify this room.
  */
-class Room(val name: String) {
+class Room(val name: String): Iterable<Interactable> {
     /**
      * The interactables in this room, keyed by their names.
      *
@@ -58,15 +58,15 @@ class Room(val name: String) {
         interactables[name] = interactable
     }
     
+    override fun iterator(): MutableIterator<Interactable> = interactables.values.iterator()
+    
     /**
      * Check whether this room contains an interactable with the given name.
      *
      * @param interactableName The name to look up.
      * @return `true` if an interactable with that name is present.
      */
-    fun contains(interactableName: String): Boolean {
-        return interactables.containsKey(interactableName)
-    }
+    fun contains(interactableName: String): Boolean = interactables.containsKey(interactableName)
     
     /**
      * Remove an item from this room.

@@ -1,5 +1,12 @@
 package net.hansjovis.teabag
 
+/**
+ * Simple CLI runner of the game.
+ * 
+ * Input and output goes through the command line.
+ * 
+ * @param game The game to run.
+ */
 fun runGame(game: Game) {
     while (true) {
         println()

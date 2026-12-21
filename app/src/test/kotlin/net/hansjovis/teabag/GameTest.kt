@@ -2,10 +2,8 @@ package net.hansjovis.teabag
 
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+
+import org.assertj.core.api.Assertions.*
 
 class GameTest {
     private lateinit var game: Game
@@ -19,8 +17,8 @@ class GameTest {
     fun `a room can be added to the game`() {
         game.room("Room 1") {}
 
-        assertEquals(1, game.rooms.size)
-        assertContains(game.rooms, "Room 1")
+        assertThat(game.rooms).containsKey("Room 1")
+        assertThat(game.rooms).hasSize(1)
     }
     
     @Test
@@ -28,29 +26,29 @@ class GameTest {
         game.room("Room 1") {}
         game.room("Room 2") {}
         
-        assertEquals(2, game.rooms.size)
+        assertThat(game.rooms).hasSize(2)
         
         game.movePlayerTo("Room 1")
-        assertEquals("Room 1", game.currentRoom.name)
+        assertThat(game.currentRoom.name).isEqualTo("Room 1")
         
         game.movePlayerTo("Room 2")
-        assertEquals("Room 2", game.currentRoom.name)
+        assertThat(game.currentRoom.name).isEqualTo("Room 2")
     }
     
     @Test
     fun `can drop an item from the player's inventory to the current room`() {
         game.room("Room 1") {}
         
-        val item = Item("shiny rock")
+        val rock = Item("shiny rock")
         
-        game.player.pickup(item)
+        game.player.pickup(rock)
         
-        assertTrue(game.player.inventory.has("shiny rock"))
-        assertFalse(game.currentRoom.interactables.containsKey("shiny rock"))
+        assertThat(game.player.inventory).contains(rock)
+        assertThat(game.currentRoom).doesNotContain(rock)
         
-        game.drop(item)
+        game.drop(rock)
         
-        assertFalse(game.player.inventory.has("shiny rock"))
-        assertTrue(game.currentRoom.interactables.containsKey("shiny rock"))
+        assertThat(game.player.inventory).doesNotContain(rock)
+        assertThat(game.currentRoom).contains(rock)
     }
 }

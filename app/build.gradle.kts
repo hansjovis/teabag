@@ -28,6 +28,9 @@ dependencies {
     // Use the JUnit 5 integration.
     testImplementation(libs.junit.jupiter.engine)
 
+    // For fluent-style assertions in tests.
+    testImplementation("org.assertj:assertj-core:3.27.7")
+
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     // This dependency is used by the application.
