@@ -7,7 +7,10 @@ typealias Object = String
  * a [Verb] (e.g. opened, picked up, talked to).
  */
 open class Interactable(val name: String) {
-    var commandHandlers = mutableMapOf<Pair<Verb, Object?>, CommandHandler>()
+    /**
+     * A list of command
+     */
+    val commandHandlers = mutableMapOf<Command, CommandHandler>()
 
     val flags = mutableSetOf<String>()
 
@@ -44,23 +47,15 @@ open class Interactable(val name: String) {
      */
     fun doCommand(
         game: Game,
-        verb: Verb,
+        command: Command,
         obj: Interactable?,
     ): List<String> {
-        val objectName = obj?.name
-
-        val defaultHandler =
-            CommandHandler(CommandInput(verb, name, "with", objectName)) {
-                    game, obj, tell ->
-                tell("You try to $verb the $name, but it does not work.")
-            }
-
-        val handler = commandHandlers.getOrDefault(Pair(verb, objectName), defaultHandler)
-        return handler.execute(game, obj)
+        val handler = commandHandlers[command]
+        return handler?.execute(game, obj) ?: listOf("You try to $command, but it fails.")
     }
 
     /**
-     * Register actions to handle a verb and optional object.
+     * Register actions to handle a verb and optional preposition and object.
      *
      * @param verb The [Verb] that triggers the actions.
      * @param object The object name that triggers the actions, or `null`.
@@ -72,11 +67,9 @@ open class Interactable(val name: String) {
         obj: String? = null,
         actions: Actions,
     ) {
-        commandHandlers[Pair(verb, obj)] =
-            CommandHandler(
-                CommandInput(verb, name, preposition, obj),
-                actions,
-            )
+        val prep = if (obj == null) null else preposition
+        val command = Command(verb, name, prep, obj)
+        commandHandlers[command] = CommandHandler(command, actions)
     }
 
     /**
@@ -93,11 +86,7 @@ open class Interactable(val name: String) {
         actions: Actions,
     ) {
         val verb = Verb.parse(verbId)
-        commandHandlers[Pair(verb, obj)] =
-            CommandHandler(
-                CommandInput(verb, name, preposition, obj),
-                actions,
-            )
+        on(verb, preposition, obj, actions)
     }
 
     /**
@@ -155,9 +144,7 @@ open class Interactable(val name: String) {
 fun Interactable.onOpen(
     obj: String? = null,
     actions: Actions,
-) {
-    on(Verb.OPEN, "with", obj, actions)
-}
+) = on(Verb.OPEN, "with", obj, actions)
 
 /**
  * Register actions to handle the [Verb.USE] verb for this [Interactable].
@@ -168,9 +155,7 @@ fun Interactable.onOpen(
 fun Interactable.onUse(
     obj: String? = null,
     actions: Actions,
-) {
-    on(Verb.USE, "on", obj, actions)
-}
+) = on(Verb.USE, "on", obj, actions)
 
 /**
  * Register actions to handle the [Verb.INVESTIGATE] verb for this [Interactable].
@@ -181,9 +166,7 @@ fun Interactable.onUse(
 fun Interactable.onInvestigate(
     obj: String? = null,
     actions: Actions,
-) {
-    on(Verb.INVESTIGATE, "with", obj, actions)
-}
+) = on(Verb.INVESTIGATE, "with", obj, actions)
 
 /**
  * Register actions to handle the [Verb.GO] verb for this [Interactable].
@@ -194,6 +177,4 @@ fun Interactable.onInvestigate(
 fun Interactable.onTravel(
     obj: String? = null,
     actions: Actions,
-) {
-    on(Verb.TRAVEL, "by", obj, actions)
-}
+) = on(Verb.TRAVEL, "by", obj, actions)

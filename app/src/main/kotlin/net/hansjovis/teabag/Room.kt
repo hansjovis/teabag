@@ -100,6 +100,16 @@ class Room(name: String) : Interactable(name), Iterable<Interactable> {
     }
 
     /**
+     * Try to find the interactable with [name] in the current room.
+     *
+     * @param name The name of the interactable to find.
+     * @param game The current game.
+     */
+    private fun findInteractable(name: String?): Interactable? {
+        return if (name == this.name) this else interactables[name]
+    }
+
+    /**
      * Resolve and execute an action described by the player's input.
      *
      * The subject and optional object are looked up first in this room and then in
@@ -107,26 +117,26 @@ class Room(name: String) : Interactable(name), Iterable<Interactable> {
      *
      * @param game The game in which the action is performed.
      * @param input The parsed command to execute.
-     * @throws InvalidCommandInput If the subject is not in this room or the player's inventory.
+     * @throws InvalidCommand If the subject is not in this room or the player's inventory.
      */
     fun act(
         game: Game,
-        input: CommandInput,
+        input: Command,
     ): List<String> {
         @Suppress("DestructuringDeclarationWithTooManyEntries")
             val (verb, subject, preposition, `object`) = input
 
-        val subj = if (subject == name) this else interactables[subject] ?: game.player.getItem(subject)
-        val obj = if (`object` == name) this else interactables[`object`] ?: game.player.getItem(`object`)
+        val subj = findInteractable(subject) ?: game.player.getItem(subject)
+        val obj = findInteractable(`object`) ?: game.player.getItem(`object`)
 
         if (subj == null) {
-            throw InvalidCommandInput("There is no $subject in this room or in your inventory.")
+            throw InvalidCommand("There is no $subject in this room or in your inventory.")
         }
 
         if (interactables[`object`] == null && `object` != null) {
-            throw InvalidCommandInput("There is no $`object` in this room or in your inventory.")
+            throw InvalidCommand("There is no $`object` in this room or in your inventory.")
         }
 
-        return subj.doCommand(game, verb, obj)
+        return subj.doCommand(game, input, obj)
     }
 }

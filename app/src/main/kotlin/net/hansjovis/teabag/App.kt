@@ -23,7 +23,7 @@ fun runGame(game: Game) {
 
         try {
             var input = readln()
-            val outputs = game.act(CommandInput.parse(input))
+            val outputs = game.act(Command.parse(input))
             println()
             for (output in outputs) {
                 println("< $output")
@@ -65,6 +65,10 @@ fun createGame(): Game {
                     tell("You try to open the door, but it's locked.")
                 }
             }
+        }
+        
+        on("eat") { game, _, tell ->
+            tell("You bend over and eat some of the grass from the yard, but it's not very tasty.")
         }
     }
 

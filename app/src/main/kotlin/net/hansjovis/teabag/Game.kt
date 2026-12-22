@@ -86,10 +86,10 @@ class Game(val name: String) {
      * Execute an input in the player's current room, if they have one.
      *
      * @param input The parsed command to execute.
-     * @throws InvalidCommandInput If the command's subject cannot be found in the room or inventory.
+     * @throws InvalidCommand If the command's subject cannot be found in the room or inventory.
      * @returns A list of outputs to show to the player.
      */
-    fun act(input: CommandInput): List<String> {
+    fun act(input: Command): List<String> {
         return currentRoom.act(this, input)
     }
 }

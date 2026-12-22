@@ -11,14 +11,13 @@ typealias Tell = (message: String) -> Boolean
 typealias Actions = CommandHandler.(game: Game, obj: Interactable?, tell: Tell) -> Unit
 
 /**
- * Associates a verb and optional object name with actions to execute.
+ * Associates a [Command] with [Actions] to execute.
  *
- * @param verb The verb that triggers this handler.
- * @param object The object name required to match this handler, or `null` if no object is required.
+ * @param command The command that should trigger the actions.
  * @param actions The actions to run when this handler is executed.
  */
 class CommandHandler(
-    val command: CommandInput,
+    val command: Command,
     val actions: Actions,
 ) {
     /**
