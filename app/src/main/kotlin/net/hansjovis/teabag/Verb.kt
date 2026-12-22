@@ -17,7 +17,7 @@ enum class Verb {
 
     companion object {
         /**
-         * Parse's a string value to a [Verb].
+         * Parse a string value as a [Verb].
          *
          * Note that parsing is case insensitive.
          */

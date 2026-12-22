@@ -72,7 +72,7 @@ class Game(val name: String) {
     }
 
     /**
-     * Pick up an item, removing it from the current room when one is set.
+     * Pick up an item, removing it from the current room first.
      *
      * @param item The item to add to the player's inventory.
      * @throws ItemNotFoundInRoom If the current room does not contain the item.

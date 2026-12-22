@@ -74,7 +74,7 @@ class Room(name: String) : Interactable(name), Iterable<Interactable> {
     }
 
     /**
-     * Adds an item to this room.
+     * Add an item to this room.
      *
      * @param item The item to add.
      */
@@ -100,10 +100,10 @@ class Room(name: String) : Interactable(name), Iterable<Interactable> {
     }
 
     /**
-     * Try to find the interactable with [name] in the current room.
+     * Find an interactable by name in this room.
      *
      * @param name The name of the interactable to find.
-     * @param game The current game.
+     * @return The matching interactable, or `null` if it is not in this room.
      */
     private fun findInteractable(name: String?): Interactable? {
         return if (name == this.name) this else interactables[name]

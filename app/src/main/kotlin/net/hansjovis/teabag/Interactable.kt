@@ -7,11 +7,10 @@ typealias Object = String
  * a [Verb] (e.g. opened, picked up, talked to).
  */
 open class Interactable(val name: String) {
-    /**
-     * A list of command
-     */
+    /** Command handlers registered for this interactable. */
     val commandHandlers = mutableMapOf<Command, CommandHandler>()
 
+    /** Boolean flags recording this interactable's state. */
     val flags = mutableSetOf<String>()
 
     private var description: Interactable.() -> String = { "a non-descript object" }
@@ -28,22 +27,22 @@ open class Interactable(val name: String) {
     /**
      * Configure how this interactable's description is built.
      *
-     * The builder runs with this room as its receiver.
+     * The builder runs with this interactable as its receiver.
      *
-     * @param build The builder that produces the room description.
+     * @param build The builder that produces the interactable's description.
      */
     fun description(build: Interactable.() -> String) {
         description = build
     }
 
     /**
-     * Execute the command handler for a verb and optional object.
+     * Execute the handler registered for a command.
      *
-     * If no matching handler is registered, attempts the command using a default handler.
+     * If no matching handler is registered, returns a failure message.
      *
      * @param game The [Game] in which the command is executed.
-     * @param verb The [Verb] describing the attempted interaction.
-     * @param object The [Interactable] used with the verb, or `null`.
+     * @param command The command describing the attempted interaction.
+     * @param obj The [Interactable] used with the command, or `null`.
      */
     fun doCommand(
         game: Game,
@@ -55,10 +54,11 @@ open class Interactable(val name: String) {
     }
 
     /**
-     * Register actions to handle a verb and optional preposition and object.
+     * Register actions to handle a verb and optional object.
      *
      * @param verb The [Verb] that triggers the actions.
-     * @param object The object name that triggers the actions, or `null`.
+     * @param preposition The preposition used with the object, or `null`.
+     * @param obj The object name that triggers the actions, or `null`.
      * @param actions The actions to execute when the command matches.
      */
     fun on(
@@ -76,7 +76,8 @@ open class Interactable(val name: String) {
      * Register actions to handle a verb identified by a string.
      *
      * @param verbId The string representation of the [Verb] that triggers the actions.
-     * @param object The object name that triggers the actions, or `null`.
+     * @param preposition The preposition used with the object, or `null`.
+     * @param obj The object name that triggers the actions, or `null`.
      * @param actions The actions to execute when the command matches.
      */
     fun on(
@@ -138,7 +139,7 @@ open class Interactable(val name: String) {
 /**
  * Register actions to handle the [Verb.OPEN] verb for this [Interactable].
  *
- * @param object The object name that triggers the actions, or `null`.
+ * @param obj The object name that triggers the actions, or `null`.
  * @param actions The actions to execute when the open command matches.
  */
 fun Interactable.onOpen(
@@ -149,7 +150,7 @@ fun Interactable.onOpen(
 /**
  * Register actions to handle the [Verb.USE] verb for this [Interactable].
  *
- * @param object The object name that triggers the actions, or `null`.
+ * @param obj The object name that triggers the actions, or `null`.
  * @param actions The actions to execute when the use command matches.
  */
 fun Interactable.onUse(
@@ -160,7 +161,7 @@ fun Interactable.onUse(
 /**
  * Register actions to handle the [Verb.INVESTIGATE] verb for this [Interactable].
  *
- * @param object The object name that triggers the actions, or `null`.
+ * @param obj The object name that triggers the actions, or `null`.
  * @param actions The actions to execute when the investigate command matches.
  */
 fun Interactable.onInvestigate(
@@ -169,9 +170,9 @@ fun Interactable.onInvestigate(
 ) = on(Verb.INVESTIGATE, "with", obj, actions)
 
 /**
- * Register actions to handle the [Verb.GO] verb for this [Interactable].
+ * Register actions to handle the [Verb.TRAVEL] verb for this [Interactable].
  *
- * @param object The object name that triggers the actions, or `null`.
+ * @param obj The object name that triggers the actions, or `null`.
  * @param actions The actions to execute when the go command matches.
  */
 fun Interactable.onTravel(

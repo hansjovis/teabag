@@ -24,7 +24,7 @@ class CommandHandler(
      * Run this handler's actions.
      *
      * @param game The game in which the command is being executed.
-     * @param object The interactable supplied as the command's object, or `null`.
+     * @param obj The interactable supplied as the command's object, or `null`.
      */
     fun execute(
         game: Game,
